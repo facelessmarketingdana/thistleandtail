@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thistle &amp; Tail — Plant-Powered Wellness for the Dog You Love</title>
+<meta name="description" content="Vet-formulated, small-batch supplements and chews for happy guts, calm hearts, and bright eyes. Made in the Scottish highlands tradition, crafted for modern dogs." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --purple-900:#2E1E3E;
+    --purple-700:#4B2E6B;
+    --purple-600:#6B4E8A;
+    --purple-400:#A489C4;
+    --purple-100:#EFE7F4;
+    --sage-600:#6E8A6B;
+    --sage-500:#8BA787;
+    --sage-300:#BFD1B8;
+    --sage-100:#E8EFE3;
+    --cream:#FAF6EE;
+    --cream-2:#F3EDE0;
+    --ink:#2B2230;
+    --ink-soft:#5B4F63;
+    --gold:#C9A96E;
+    --white:#ffffff;
+    --shadow-sm:0 2px 6px rgba(46,30,62,.06);
+    --shadow-md:0 10px 30px rgba(46,30,62,.10);
+    --radius-sm:10px;
+    --radius-md:18px;
+    --radius-lg:28px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,video{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:'Fraunces', Georgia, serif;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0 0 .4em}
+  h1{font-size:clamp(2.4rem, 5.2vw, 4.2rem);font-weight:500}
+  h2{font-size:clamp(1.9rem, 3.6vw, 2.9rem)}
+  h3{font-size:1.35rem}
+  p{margin:0 0 1em}
+  .container{width:min(1180px, 92%);margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.95rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;border:0;
+  }
+  .btn-primary{background:var(--purple-700);color:var(--cream)}
+  .btn-primary:hover{background:var(--purple-900);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+  .btn-ghost{background:transparent;color:var(--purple-700);border:1.5px solid var(--purple-700)}
+  .btn-ghost:hover{background:var(--purple-700);color:var(--cream)}
+  .eyebrow{
+    display:inline-block;text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:600;
+    color:var(--sage-600);margin-bottom:1rem;
+  }
+
+  /* ─────────── Announcement bar (marquee) ─────────── */
+  .announce{
+    background:var(--purple-900);color:var(--cream);font-size:.82rem;
+    padding:.55rem 0;letter-spacing:.04em;overflow:hidden;position:relative;
+  }
+  .announce:hover .marquee-track{animation-play-state:paused}
+  .marquee-track{
+    display:flex;gap:0;width:max-content;
+    animation:marquee 35s linear infinite;
+    will-change:transform;
+  }
+  .marquee-group{display:flex;flex-shrink:0;gap:3rem;padding-right:3rem}
+  .marquee-item{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;opacity:.92}
+  .marquee-item strong{color:var(--gold);font-weight:600}
+  .marquee-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+  @keyframes marquee{
+    0%{transform:translateX(0)}
+    100%{transform:translateX(-50%)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;transform:translateX(0)}
+  }
+
+  /* ─────────── Header ─────────── */
+  header.site{
+    position:sticky;top:0;z-index:40;background:rgba(250,246,238,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid rgba(46,30,62,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-family:'Fraunces',serif;font-weight:600;font-size:1.35rem;color:var(--purple-900)}
+  .logo svg{width:30px;height:30px}
+  .nav-links{display:flex;gap:2rem;list-style:none;padding:0;margin:0;font-size:.95rem;font-weight:500}
+  .nav-links a{color:var(--ink);position:relative}
+  .nav-links a:hover{color:var(--purple-700)}
+  .nav-actions{display:flex;align-items:center;gap:1rem}
+  .icon-btn{background:none;border:0;cursor:pointer;color:var(--ink);padding:.4rem;border-radius:8px;display:inline-flex}
+  .icon-btn:hover{background:var(--purple-100)}
+  .cart-count{
+    background:var(--purple-700);color:var(--cream);font-size:.7rem;font-weight:600;
+    border-radius:999px;padding:1px 7px;margin-left:2px;
+  }
+  .mobile-toggle{display:none;background:none;border:0;cursor:pointer;padding:.3rem}
+  @media (max-width: 880px){
+    .nav-links{display:none}
+    .mobile-toggle{display:inline-flex}
+  }
+
+  /* ─────────── Hero ─────────── */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 500px at 80% 0%, var(--sage-100) 0%, transparent 60%),
+      radial-gradient(900px 600px at 0% 100%, var(--purple-100) 0%, transparent 60%),
+      var(--cream);
+  }
+  .hero-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center;padding:5rem 0 5.5rem}
+  .hero-copy p.lede{font-size:1.1rem;color:var(--ink-soft);max-width:42ch;margin-bottom:2rem}
+  .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem}
+  .hero-badges{display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--ink-soft)}
+  .stars{color:var(--gold);letter-spacing:2px}
+  .hero-visual{position:relative;aspect-ratio:1/1;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover}
+  .hero-chip{
+    position:absolute;background:var(--white);padding:.75rem 1rem;border-radius:14px;box-shadow:var(--shadow-md);
+    display:flex;align-items:center;gap:.65rem;font-size:.85rem;font-weight:500;
+  }
+  .hero-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--sage-500);flex:0 0 auto}
+  .chip-top{top:1.25rem;left:-1.25rem}
+  .chip-bot{bottom:1.5rem;right:-1rem}
+  @media (max-width: 880px){
+    .hero-wrap{grid-template-columns:1fr;padding:3rem 0 4rem;gap:2.5rem}
+    .chip-top{left:.5rem}
+    .chip-bot{right:.5rem}
+  }
+
+  /* ─────────── Press / trust strip ─────────── */
+  .press{background:var(--purple-900);color:var(--cream);padding:1.75rem 0}
+  .press-row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem 2.5rem;flex-wrap:wrap;opacity:.9;font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem}
+  .press-row span{white-space:nowrap}
+  .press-quote{flex:1 1 100%;text-align:center;font-size:1.15rem;color:var(--cream);opacity:1;padding-bottom:.35rem;border-bottom:1px solid rgba(250,246,238,.12);margin-bottom:.35rem}
+  .press-logos{flex:1 1 100%;display:flex;justify-content:center;align-items:center;gap:1.25rem 2.25rem;flex-wrap:wrap;opacity:.75;font-size:.98rem}
+  @media (max-width: 720px){
+    .press{padding:1.4rem 0}
+    .press-quote{font-size:1rem;line-height:1.4}
+    .press-logos{gap:.5rem 1.25rem;font-size:.85rem;opacity:.7}
+  }
+
+  /* ─────────── Section defaults ─────────── */
+  section{padding:5rem 0}
+  .section-head{max-width:620px;margin:0 auto 3rem;text-align:center}
+  .section-head p{color:var(--ink-soft);font-size:1.05rem}
+
+  /* ─────────── Products ─────────── */
+  .products{background:var(--cream-2)}
+  .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+  @media (max-width: 980px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width: 600px){.product-grid{grid-template-columns:1fr}}
+  .card{
+    background:var(--white);border-radius:var(--radius-md);overflow:hidden;
+    box-shadow:var(--shadow-sm);transition:transform .25s ease, box-shadow .25s ease;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .card-media{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sage-100)}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .card:hover .card-media img{transform:scale(1.04)}
+  .badge{
+    position:absolute;top:.9rem;left:.9rem;background:var(--purple-700);color:var(--cream);
+    font-size:.7rem;font-weight:600;padding:.3rem .65rem;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .badge.sage{background:var(--sage-600)}
+  .badge.gold{background:var(--gold);color:var(--purple-900)}
+  .card-body{padding:1.35rem 1.4rem 1.5rem;flex:1;display:flex;flex-direction:column}
+  .card-body h3{margin-bottom:.25rem;color:var(--purple-900);font-size:1.25rem}
+  .card-tag{font-size:.78rem;color:var(--sage-600);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+  .card-body p{color:var(--ink-soft);font-size:.92rem;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1rem}
+  .price{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--purple-900);font-weight:600}
+  .price .was{color:var(--ink-soft);font-size:.95rem;text-decoration:line-through;margin-right:.4rem;font-weight:400}
+  .add-btn{
+    background:var(--purple-700);color:var(--cream);border:0;cursor:pointer;
+    padding:.55rem 1rem;border-radius:999px;font-weight:600;font-size:.85rem;
+    transition:background .2s ease;
+  }
+  .add-btn:hover{background:var(--purple-900)}
+  .rating{color:var(--gold);font-size:.8rem;margin-bottom:.4rem;letter-spacing:1px}
+  .rating span{color:var(--ink-soft);margin-left:.4rem;font-size:.78rem;letter-spacing:0}
+
+  /* ─────────── Benefits ─────────── */
+  .benefits{background:var(--cream)}
+  .benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+  @media (max-width: 980px){.benefits-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width: 520px){.benefits-grid{grid-template-columns:1fr}}
+  .benefit{text-align:center;padding:1.5rem 1rem}
+  .benefit-icon{
+    width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;
+    background:var(--purple-100);color:var(--purple-700);
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  }
+  .benefit h3{font-size:1.15rem;color:var(--purple-900)}
+  .benefit p{font-size:.95rem;color:var(--ink-soft);margin:0}
+
+  /* ─────────── Story band ─────────── */
+  .story{background:var(--purple-900);color:var(--cream);position:relative;overflow:hidden}
+  .story::after{
+    content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;
+    background:radial-gradient(800px 400px at 90% 10%, var(--sage-300), transparent 60%),
+               radial-gradient(600px 400px at 10% 90%, var(--purple-400), transparent 60%);
+  }
+  .story-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+  @media (max-width:880px){.story-wrap{grid-template-columns:1fr}}
+  .story-img{aspect-ratio:4/5;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+  .story-img img{width:100%;height:100%;object-fit:cover}
+  .story h2{color:var(--cream)}
+  .story p{color:rgba(250,246,238,.82);max-width:52ch}
+  .story .eyebrow{color:var(--sage-300)}
+
+  /* ─────────── Ingredients strip ─────────── */
+  .ingredients{background:var(--sage-100)}
+  .ing-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem;text-align:center}
+  @media (max-width: 980px){.ing-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width: 520px){.ing-grid{grid-template-columns:repeat(2,1fr)}}
+  .ing{background:var(--white);border-radius:var(--radius-md);padding:1.25rem .75rem;box-shadow:var(--shadow-sm)}
+  .ing .emoji{font-size:1.6rem;margin-bottom:.35rem}
+  .ing h4{margin:0;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;color:var(--purple-900)}
+  .ing p{margin:.2rem 0 0;font-size:.78rem;color:var(--ink-soft)}
+
+  /* ─────────── Testimonials ─────────── */
+  .testimonials{background:var(--cream-2)}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  @media (max-width:980px){.t-grid{grid-template-columns:1fr}}
+  .t-card{background:var(--white);border-radius:var(--radius-md);padding:1.75rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.85rem}
+  .t-stars{color:var(--gold);letter-spacing:2px}
+  .t-quote{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--ink);margin:0;flex:1}
+  .t-who{display:flex;align-items:center;gap:.75rem;margin-top:.5rem}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--sage-300);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--purple-900)}
+  .t-name{font-weight:600;font-size:.95rem}
+  .t-pet{font-size:.8rem;color:var(--ink-soft)}
+
+  /* ─────────── Quiz / CTA band ─────────── */
+  .quiz{
+    background:linear-gradient(135deg,var(--purple-700) 0%,var(--purple-900) 100%);
+    color:var(--cream);border-radius:var(--radius-lg);padding:3.5rem 2rem;text-align:center;margin:0 auto;
+    max-width:1180px;
+  }
+  .quiz h2{color:var(--cream);max-width:18ch;margin-inline:auto}
+  .quiz p{color:rgba(250,246,238,.8);max-width:55ch;margin:0 auto 1.75rem}
+  .quiz .btn-primary{background:var(--gold);color:var(--purple-900)}
+  .quiz .btn-primary:hover{background:#b5975c}
+
+  /* ─────────── FAQ ─────────── */
+  .faq{background:var(--cream)}
+  .faq-list{max-width:780px;margin:0 auto}
+  .faq-item{border-bottom:1px solid rgba(46,30,62,.1);padding:1.1rem 0;cursor:pointer}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600;color:var(--purple-900);font-size:1.02rem}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease, margin .3s ease;color:var(--ink-soft);font-size:.95rem}
+  .faq-item.open .faq-a{max-height:300px;margin-top:.7rem}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .chev{width:18px;height:18px;position:relative;flex:0 0 auto;transition:transform .3s ease}
+  .chev::before,.chev::after{content:"";position:absolute;background:var(--purple-700);border-radius:2px}
+  .chev::before{inset:7.5px 0;height:3px}
+  .chev::after{inset:0 7.5px;width:3px}
+
+  /* ─────────── Newsletter ─────────── */
+  .newsletter{background:var(--sage-100)}
+  .news-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  @media (max-width:880px){.news-wrap{grid-template-columns:1fr}}
+  .news-form{display:flex;gap:.5rem;margin-top:1rem}
+  .news-form input{
+    flex:1;padding:.95rem 1.1rem;border-radius:999px;border:1.5px solid rgba(46,30,62,.15);
+    background:var(--white);font:inherit;color:var(--ink);outline:none;
+  }
+  .news-form input:focus{border-color:var(--purple-700)}
+
+  /* ─────────── Footer ─────────── */
+  footer{background:var(--purple-900);color:var(--cream);padding:4rem 0 1.5rem;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+  @media (max-width: 880px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+  .foot-brand p{color:rgba(250,246,238,.72);font-size:.92rem;max-width:34ch}
+  .foot-col h4{font-family:'Inter',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-300);margin:0 0 1rem}
+  .foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;font-size:.92rem}
+  .foot-col a{color:rgba(250,246,238,.82)}
+  .foot-col a:hover{color:var(--cream)}
+  .foot-bottom{border-top:1px solid rgba(250,246,238,.12);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:rgba(250,246,238,.6)}
+  .socials{display:flex;gap:.6rem}
+  .socials a{width:34px;height:34px;border-radius:50%;background:rgba(250,246,238,.1);display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .socials a:hover{background:var(--gold);color:var(--purple-900)}
+
+  /* ─────────── Utilities ─────────── */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- Announcement (marquee) -->
+<div class="announce" aria-label="Announcements">
+  <div class="marquee-track">
+    <div class="marquee-group" aria-hidden="false">
+      <span class="marquee-item">🚚 Free shipping on orders over <strong>$45</strong></span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">🐾 Subscribe &amp; save <strong>20%</strong></span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">💜 60-day wag-or-refund promise</span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">🌿 Small-batch, vet-formulated in Scotland</span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">✨ New: <strong>Calm Tails Drops</strong> now in stock</span>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span class="marquee-item">🚚 Free shipping on orders over <strong>$45</strong></span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">🐾 Subscribe &amp; save <strong>20%</strong></span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">💜 60-day wag-or-refund promise</span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">🌿 Small-batch, vet-formulated in Scotland</span>
+      <span class="marquee-dot"></span>
+      <span class="marquee-item">✨ New: <strong>Calm Tails Drops</strong> now in stock</span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="container nav">
+    <a href="#" class="logo" aria-label="Thistle and Tail home">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 6c-4 6-4 12 0 18 4-6 4-12 0-18z" fill="#6B4E8A"/>
+        <path d="M20 22c-4 6-2 14 6 18-2-8 0-14-6-18z" fill="#8BA787"/>
+        <path d="M44 22c4 6 2 14-6 18 2-8 0-14 6-18z" fill="#8BA787"/>
+        <circle cx="32" cy="44" r="10" fill="#6B4E8A"/>
+        <circle cx="28" cy="42" r="1.6" fill="#FAF6EE"/>
+        <circle cx="36" cy="42" r="1.6" fill="#FAF6EE"/>
+        <path d="M30 48c1 1 3 1 4 0" stroke="#FAF6EE" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      Thistle &amp; Tail
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#benefits">Why us</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count">2</span>
+      </button>
+      <a href="#shop" class="btn btn-primary" style="padding:.55rem 1rem;font-size:.85rem">Shop now</a>
+      <button class="mobile-toggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-wrap">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Plant-powered wellness · Vet-formulated</span>
+      <h1>A happier gut,<br/>a brighter tail.</h1>
+      <p class="lede">Small-batch supplements and soft chews made from whole-food botanicals — crafted in the Scottish highlands tradition for the dog curled up at your feet.</p>
+      <div class="hero-cta">
+        <a href="#shop" class="btn btn-primary">Shop the collection</a>
+        <a href="#story" class="btn btn-ghost">Meet the makers</a>
+      </div>
+      <div class="hero-badges">
+        <span class="stars">★★★★★</span>
+        <span><strong style="color:var(--ink)">4.9 / 5</strong> from 12,400+ pet parents</span>
+        <span>· Grain-free · Third-party tested</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=1400&q=80" alt="Happy golden retriever lying on a cozy cream rug" />
+      <div class="hero-chip chip-top"><span class="dot"></span> NSF-certified facility</div>
+      <div class="hero-chip chip-bot"><span class="dot"></span> Shipped within 24 hrs</div>
+    </div>
+  </div>
+</section>
+
+<!-- Press strip -->
+<div class="press">
+  <div class="container press-row">
+    <span class="press-quote">“A tiny brand with a mighty tail-wag.”</span>
+    <div class="press-logos">
+      <span>The Bark</span>
+      <span>·</span>
+      <span>Dogster</span>
+      <span>·</span>
+      <span>Modern Dog</span>
+      <span>·</span>
+      <span>Outside</span>
+    </div>
+  </div>
+</div>
+
+<!-- Products -->
+<section class="products" id="shop">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The collection</span>
+      <h2>Six little jars. One very happy dog.</h2>
+      <p>Every formula is made with organic herbs, cold-pressed oils, and a pinch of Highland oat. Pick the one your pup needs most — or build a routine.</p>
+    </div>
+
+    <div class="product-grid">
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="badge">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=900&q=80" alt="Happy brown and white dog smiling outdoors"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Digestion</span>
+          <h3>Gut Harmony Chews</h3>
+          <div class="rating">★★★★★ <span>(2,340)</span></div>
+          <p>A daily soft chew with 4 strains of probiotics, pumpkin fibre and slippery elm — for firmer stools and happier tummies within two weeks.</p>
+          <div class="card-foot">
+            <div class="price"><span class="was">$42</span>$34</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="badge sage">New</span>
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80" alt="Small brown dog looking up lovingly"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Calm</span>
+          <h3>Calm Tails Drops</h3>
+          <div class="rating">★★★★★ <span>(1,188)</span></div>
+          <p>Organic chamomile, L-theanine and passionflower in a bacon-scented tincture. Helps anxious pups settle before storms, car rides and fireworks.</p>
+          <div class="card-foot">
+            <div class="price">$29</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="badge gold">Limited</span>
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80" alt="Beagle running through a grassy field"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Joints</span>
+          <h3>Joint Bliss Mobility</h3>
+          <div class="rating">★★★★★ <span>(3,102)</span></div>
+          <p>Green-lipped mussel, turmeric and MSM team up to keep senior joints springy. Most pups bound up the stairs again within 21 days.</p>
+          <div class="card-foot">
+            <div class="price"><span class="was">$45</span>$38</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Fluffy white dog with a shiny coat"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Skin &amp; coat</span>
+          <h3>Shine &amp; Soothe Oil</h3>
+          <div class="rating">★★★★★ <span>(876)</span></div>
+          <p>Wild Scottish salmon oil with a drop of hempseed, vitamin E and biotin. Dull coats turn silky; itchy skin eases in under a month.</p>
+          <div class="card-foot">
+            <div class="price">$26</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1415369629372-26f2fe60c467?auto=format&fit=crop&w=900&q=80" alt="Border collie sitting alert in a field of heather"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Immunity</span>
+          <h3>Highland Guard Immune</h3>
+          <div class="rating">★★★★★ <span>(1,520)</span></div>
+          <p>Elderberry, reishi and astragalus in a tasty powder you sprinkle over meals. Year-round defence for outdoor, adventure-loving dogs.</p>
+          <div class="card-foot">
+            <div class="price">$32</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-media">
+          <span class="badge sage">Subscribe + save</span>
+          <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80" alt="Happy puppy with perked ears"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Allergy relief</span>
+          <h3>Allergy Ease Bites</h3>
+          <div class="rating">★★★★★ <span>(980)</span></div>
+          <p>Quercetin, nettle and colostrum come together to calm the sneezes, paw-licking and ear-scratching when pollen counts climb.</p>
+          <div class="card-foot">
+            <div class="price"><span class="was">$40</span>$32</div>
+            <button class="add-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits" id="benefits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Thistle &amp; Tail</span>
+      <h2>Small-batch craft. Big-hearted science.</h2>
+      <p>Every jar leaves our croft with a four-paw stamp of approval from our in-house vet team and two very opinionated Border Terriers.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit reveal">
+        <div class="benefit-icon">🌿</div>
+        <h3>Whole-food botanicals</h3>
+        <p>Real herbs, real oils, real mushrooms — no synthetic fillers, ever.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">🧪</div>
+        <h3>Third-party tested</h3>
+        <p>Every batch is screened for purity, potency and heavy metals.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">👩‍⚕️</div>
+        <h3>Vet-formulated</h3>
+        <p>Developed with integrative veterinarians and clinical nutritionists.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="benefit-icon">🐾</div>
+        <h3>Wag-or-refund</h3>
+        <p>60 days to love it. If your pup says no, we'll refund every penny.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Story -->
+<section class="story" id="story">
+  <div class="container story-wrap">
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1000&q=80" alt="A dog and its owner on a misty Scottish hillside"/>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2>It started with a stubborn little terrier named Nessie.</h2>
+      <p>When Nessie's tummy wouldn't settle on anything the big brands offered, we set out to make something gentler — rooted in the herbs our grandmothers used, and proved out in modern labs.</p>
+      <p>Today we're a tiny team of dog-obsessed formulators, working from a stone cottage on the edge of Loch Ness. Every order is packed by hand, sealed with a thistle stamp, and sent off with a tail-wag.</p>
+      <a href="#" class="btn" style="background:var(--gold);color:var(--purple-900)">Read the full story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Ingredients strip -->
+<section class="ingredients">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What's inside</span>
+      <h2>Six hero ingredients doing the heavy lifting.</h2>
+    </div>
+    <div class="ing-grid">
+      <div class="ing reveal"><div class="emoji">🌾</div><h4>Highland Oat</h4><p>Soothes skin &amp; stomach</p></div>
+      <div class="ing reveal"><div class="emoji">🍄</div><h4>Reishi Mushroom</h4><p>Quiet immune strength</p></div>
+      <div class="ing reveal"><div class="emoji">🐟</div><h4>Wild Salmon Oil</h4><p>Shiny coat, bright mind</p></div>
+      <div class="ing reveal"><div class="emoji">🌼</div><h4>Chamomile</h4><p>Gentle calming agent</p></div>
+      <div class="ing reveal"><div class="emoji">🌶️</div><h4>Turmeric</h4><p>Joint &amp; mobility support</p></div>
+      <div class="ing reveal"><div class="emoji">🫐</div><h4>Elderberry</h4><p>Antioxidant defence</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What pet parents say</span>
+      <h2>12,400+ reviews. Countless happy tails.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">“Within three weeks of starting Gut Harmony, Mabel's digestion finally chilled out. The packaging is gorgeous too — feels like a gift from the Highlands.”</p>
+        <div class="t-who">
+          <div class="avatar">SR</div>
+          <div><div class="t-name">Sarah R.</div><div class="t-pet">Mum to Mabel, 4-year-old Cockapoo</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">“Calm Tails Drops get us through every thunderstorm. Otto stops shaking within 20 minutes. Can't believe we didn't find this sooner.”</p>
+        <div class="t-who">
+          <div class="avatar">JP</div>
+          <div><div class="t-name">Jamie P.</div><div class="t-pet">Dad to Otto, rescue Beagle-mix</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">“My 12-year-old Lab is bounding around like he's six again. Joint Bliss is a genuine miracle in a little cream jar.”</p>
+        <div class="t-who">
+          <div class="avatar">MK</div>
+          <div><div class="t-name">Meg K.</div><div class="t-pet">Mum to Biscuit, senior Labrador</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz CTA -->
+<section style="background:var(--cream);padding-top:3rem">
+  <div class="container">
+    <div class="quiz reveal">
+      <span class="eyebrow" style="color:var(--sage-300)">Personalised plan</span>
+      <h2>Not sure where to start?</h2>
+      <p>Take our 60-second quiz — tell us about your pup's breed, age and little quirks, and we'll build a routine just for them.</p>
+      <a href="#" class="btn btn-primary">Take the quiz →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Answers</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">How quickly will I see results? <span class="chev"></span></div>
+        <div class="faq-a"><p>Most pups show visible changes within 2–4 weeks of daily use. Joint and skin formulas sometimes need the full 6 weeks for maximum effect — stick with it!</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are your supplements safe for puppies and seniors? <span class="chev"></span></div>
+        <div class="faq-a"><p>Yes. All our formulas are safe from 8 weeks of age and all the way through the golden years. Dosing instructions are on every label, based on your dog's weight.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I give more than one formula at once? <span class="chev"></span></div>
+        <div class="faq-a"><p>Absolutely — our chews and drops are designed to work together. Our quiz suggests the best combinations, and our care team can build a plan for free.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does the wag-or-refund promise cover? <span class="chev"></span></div>
+        <div class="faq-a"><p>If your dog doesn't love it within 60 days, we'll refund the full cost — no shipping needed back. Just email hello@thistleandtail.com and we'll sort it out the same day.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Where is Thistle &amp; Tail made? <span class="chev"></span></div>
+        <div class="faq-a"><p>Formulated in Scotland, manufactured in an NSF-certified facility in the United States, and shipped carbon-neutral from our distribution centre in Pennsylvania.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="container news-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Join the pack</span>
+      <h2>Tail-wags and 10% off.</h2>
+      <p>Sign up for seasonal tips, new product previews and the occasional terribly cute photo of Nessie.</p>
+    </div>
+    <form class="news-form reveal" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Welcome! 🐾'">
+      <input type="email" required placeholder="your@email.com" aria-label="Email address"/>
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo" style="color:var(--cream)">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M32 6c-4 6-4 12 0 18 4-6 4-12 0-18z" fill="#A489C4"/>
+            <path d="M20 22c-4 6-2 14 6 18-2-8 0-14-6-18z" fill="#BFD1B8"/>
+            <path d="M44 22c4 6 2 14-6 18 2-8 0-14 6-18z" fill="#BFD1B8"/>
+            <circle cx="32" cy="44" r="10" fill="#A489C4"/>
+          </svg>
+          Thistle &amp; Tail
+        </a>
+        <p>Plant-powered wellness for the dog you love. Small-batch, vet-formulated, made in the Scottish highlands tradition.</p>
+        <div class="socials" style="margin-top:1rem">
+          <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 12a4 4 0 1 0 4 4v-8a5 5 0 0 0 5 5v-3a2 2 0 0 1-2-2V4h-3v12a1 1 0 1 1-1-1h-3z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 21s3-5 5-12"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#shop">All products</a></li>
+          <li><a href="#shop">Digestion</a></li>
+          <li><a href="#shop">Calm &amp; anxiety</a></li>
+          <li><a href="#shop">Joint health</a></li>
+          <li><a href="#shop">Skin &amp; coat</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#">Ingredient library</a></li>
+          <li><a href="#">The Thistle Journal</a></li>
+          <li><a href="#">Vet advisory board</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Shipping &amp; returns</a></li>
+          <li><a href="#">Subscription FAQ</a></li>
+          <li><a href="#">Wholesale</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Thistle &amp; Tail Ltd. · Loch Ness, Scotland</div>
+      <div>Privacy · Terms · Accessibility</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // Mobile menu (simple)
+  const toggle = document.querySelector('.mobile-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const open = navLinks.style.display === 'flex';
+      navLinks.style.display = open ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '62px';
+      navLinks.style.left = 0;
+      navLinks.style.right = 0;
+      navLinks.style.background = 'var(--cream)';
+      navLinks.style.padding = '1.5rem';
+      navLinks.style.borderBottom = '1px solid rgba(46,30,62,.08)';
+    });
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Add-to-cart micro-interaction
+  document.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      e.preventDefault();
+      const original = btn.textContent;
+      btn.textContent = 'Added ✓';
+      btn.style.background = 'var(--sage-600)';
+      const cnt = document.querySelector('.cart-count');
+      if (cnt) cnt.textContent = (parseInt(cnt.textContent||'0',10)+1).toString();
+      setTimeout(()=>{ btn.textContent = original; btn.style.background=''; }, 1400);
+    });
+  });
+</script>
+</body>
+</html>
